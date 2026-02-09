@@ -1,0 +1,106 @@
+[gd_scene load_steps=13 format=3 uid="uid://d1h4wl0qc7yfi"]
+
+[ext_resource type="Texture2D" uid="uid://bp6p5cci10sh0" path="res://assets/jardim.webp" id="1_wwybv"]
+[ext_resource type="Script" uid="uid://0xma61ia3dm" path="res://scripts/camera_2d.gd" id="2_8rfwa"]
+[ext_resource type="PackedScene" uid="uid://c0624w77hv42b" path="res://scenes/Guard.tscn" id="4_4ia53"]
+[ext_resource type="PackedScene" uid="uid://co0j4k6kruagi" path="res://scenes/Door.tscn" id="4_noiut"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vuxl6"]
+size = Vector2(167, 1628)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wwybv"]
+size = Vector2(2686, 151)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4ia53"]
+size = Vector2(143.5, 1795.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8rfwa"]
+size = Vector2(2713.5, 288)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lhn2v"]
+size = Vector2(1184, 835)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_noiut"]
+size = Vector2(2723, 478)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wwybv"]
+radius = 84.0
+height = 360.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x0enx"]
+size = Vector2(471, 385)
+
+[node name="Map" type="Node2D"]
+y_sort_enabled = true
+
+[node name="TempBG" type="Sprite2D" parent="."]
+z_index = -10
+position = Vector2(7.4642944, 2.2500134)
+scale = Vector2(1.1216636, 1.1195651)
+texture = ExtResource("1_wwybv")
+
+[node name="Camera2D" type="Camera2D" parent="." groups=["camera"]]
+zoom = Vector2(0.76, 0.76)
+limit_left = -1271
+limit_top = -720
+limit_right = 1290
+limit_bottom = 730
+position_smoothing_enabled = true
+position_smoothing_speed = 1.0
+script = ExtResource("2_8rfwa")
+
+[node name="DoorA" parent="." instance=ExtResource("4_noiut")]
+position = Vector2(0, 190)
+allowed_classes = Array[int]([1])
+target_scene_path = "uid://dh54178hdjm8r"
+
+[node name="doorA" type="Marker2D" parent="."]
+position = Vector2(0, 358)
+
+[node name="Node2D" type="Node2D" parent="."]
+position = Vector2(-15, -207)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Node2D"]
+collision_layer = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D"]
+position = Vector2(-1326, 207)
+shape = SubResource("RectangleShape2D_vuxl6")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="Node2D/StaticBody2D"]
+position = Vector2(-42, -579)
+shape = SubResource("RectangleShape2D_wwybv")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Node2D/StaticBody2D"]
+position = Vector2(1360, 239)
+shape = SubResource("RectangleShape2D_4ia53")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Node2D/StaticBody2D"]
+position = Vector2(77, 1074)
+shape = SubResource("RectangleShape2D_8rfwa")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Node2D/StaticBody2D"]
+position = Vector2(15, -108)
+shape = SubResource("RectangleShape2D_lhn2v")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="Node2D/StaticBody2D"]
+position = Vector2(15, -430)
+shape = SubResource("RectangleShape2D_noiut")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="Node2D/StaticBody2D"]
+position = Vector2(-576, 631)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_wwybv")
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="Node2D/StaticBody2D"]
+position = Vector2(621, 631)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_wwybv")
+
+[node name="CollisionShape2D9" type="CollisionShape2D" parent="Node2D/StaticBody2D"]
+position = Vector2(-1111, 344)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_x0enx")
+
+[node name="Guard" parent="." instance=ExtResource("4_4ia53")]
+position = Vector2(195, 289)

@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="MaskData" load_steps=2 format=3 uid="uid://biqasolsdhp1p"]
+
+[ext_resource type="Script" uid="uid://cejbmypj6g7i4" path="res://scripts/mask.gd" id="1_1jxso"]
+
+[resource]
+script = ExtResource("1_1jxso")
+metadata/_custom_type_script = "uid://cejbmypj6g7i4"

@@ -1,0 +1,31 @@
+[gd_scene load_steps=3 format=3 uid="uid://duyiib71ti4ce"]
+
+[sub_resource type="FontFile" id="FontFile_e1c03"]
+cache/0/9/0/ascent = 0.0
+cache/0/9/0/descent = 0.0
+cache/0/9/0/underline_position = 0.0
+cache/0/9/0/underline_thickness = 0.0
+cache/0/9/0/scale = 1.0
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_dpqwn"]
+font = SubResource("FontFile_e1c03")
+font_size = 9
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[node name="FloatingInfo" type="Node2D"]
+z_index = 20
+
+[node name="Label" type="Label" parent="."]
+offset_left = -21.0
+offset_top = -30.0
+offset_right = 20.0
+text = "100"
+label_settings = SubResource("LabelSettings_dpqwn")
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://b6esoqq2nnihq"]
+
+[ext_resource type="PackedScene" uid="uid://bjw8pf3fp5nx4" path="res://scenes/NPC.tscn" id="1_7o2w4"]
+
+[node name="NPC" instance=ExtResource("1_7o2w4")]

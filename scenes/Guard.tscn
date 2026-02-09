@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://c0624w77hv42b"]
+
+[ext_resource type="PackedScene" uid="uid://bjw8pf3fp5nx4" path="res://scenes/NPC.tscn" id="1_8h1pl"]
+[ext_resource type="Texture2D" uid="uid://dhvxm4rjv5o6p" path="res://assets/security.webp" id="2_7g1te"]
+
+[node name="Guard" instance=ExtResource("1_8h1pl")]
+npc_class = 1
+mask_tint = Color(1, 0.003921569, 0.09411765, 1)
+
+[node name="charSprite" parent="." index="0"]
+position = Vector2(-89.565, 55.597145)
+scale = Vector2(0.38677385, 0.38677385)
+texture = ExtResource("2_7g1te")

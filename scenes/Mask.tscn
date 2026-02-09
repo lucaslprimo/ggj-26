@@ -1,0 +1,27 @@
+[gd_scene load_steps=14 format=3 uid="uid://c03347riko5dp"]
+
+[ext_resource type="Script" uid="uid://crdod6u76xyo3" path="res://scripts/mask_handler.gd" id="1_eic0r"]
+[ext_resource type="Resource" uid="uid://bmd2l7pn72v57" path="res://resources/coelho.tres" id="2_13t0l"]
+[ext_resource type="Resource" uid="uid://biqasolsdhp1p" path="res://resources/unmasked.tres" id="2_gh58q"]
+[ext_resource type="Script" uid="uid://cejbmypj6g7i4" path="res://scripts/mask.gd" id="3_c1hu7"]
+[ext_resource type="Resource" uid="uid://w16kccppn672" path="res://resources/coruja.tres" id="5_03d2g"]
+[ext_resource type="Resource" uid="uid://haibisfhkr6n" path="res://resources/gato.tres" id="6_v1wun"]
+[ext_resource type="Resource" uid="uid://duwxg42xhn2dv" path="res://resources/lobo.tres" id="7_8roxg"]
+[ext_resource type="Resource" uid="uid://cnmrbw5wbvtkd" path="res://resources/macaco.tres" id="8_ue550"]
+[ext_resource type="Resource" uid="uid://c5b7b3bm4pyxw" path="res://resources/passaro.tres" id="9_2grb2"]
+[ext_resource type="Resource" uid="uid://dgjm0nwx2vhkw" path="res://resources/pato.tres" id="10_4uv4a"]
+[ext_resource type="Resource" uid="uid://b2c30n2shj5ri" path="res://resources/tigre.tres" id="11_wqtbv"]
+[ext_resource type="Resource" uid="uid://dhes25b4clgpx" path="res://resources/veado.tres" id="12_r0aok"]
+[ext_resource type="Texture2D" uid="uid://bm30hts0tvw40" path="res://assets/masks/veado.webp" id="13_c1hu7"]
+
+[node name="Mask" type="Node2D"]
+script = ExtResource("1_eic0r")
+unmasked_data = ExtResource("2_gh58q")
+available_masks = Array[ExtResource("3_c1hu7")]([ExtResource("2_13t0l"), ExtResource("5_03d2g"), ExtResource("6_v1wun"), ExtResource("7_8roxg"), ExtResource("8_ue550"), ExtResource("9_2grb2"), ExtResource("10_4uv4a"), ExtResource("11_wqtbv"), ExtResource("12_r0aok")])
+mask_data = ExtResource("2_13t0l")
+
+[node name="MaskSprite" type="Sprite2D" parent="."]
+position = Vector2(35, -19.000002)
+scale = Vector2(0.552, 0.552)
+texture = ExtResource("13_c1hu7")
+offset = Vector2(-56.599968, 26.145477)

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MaskData" load_steps=3 format=3 uid="uid://dgjm0nwx2vhkw"]
+
+[ext_resource type="Script" uid="uid://cejbmypj6g7i4" path="res://scripts/mask.gd" id="1_jqsw7"]
+[ext_resource type="Texture2D" uid="uid://3avm52r3jxn0" path="res://assets/masks/pato.webp" id="2_5sfqh"]
+
+[resource]
+script = ExtResource("1_jqsw7")
+id = 1
+texture = ExtResource("2_5sfqh")
+offset_x = 8
+metadata/_custom_type_script = "uid://cejbmypj6g7i4"

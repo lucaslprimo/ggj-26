@@ -1,0 +1,67 @@
+[gd_scene load_steps=10 format=3 uid="uid://bjw8pf3fp5nx4"]
+
+[ext_resource type="Script" uid="uid://dh0lulvnxb74m" path="res://scripts/npc.gd" id="1_jnjht"]
+[ext_resource type="Texture2D" uid="uid://bk0adgwb2b1fa" path="res://assets/character.webp" id="2_x6c3r"]
+[ext_resource type="Script" uid="uid://c824xcpn5b3s" path="res://scripts/compoments/hurtbox_component.gd" id="3_slm4e"]
+[ext_resource type="Script" uid="uid://ila8nsl7l501" path="res://scripts/compoments/hitbox_component.gd" id="5_7pv12"]
+[ext_resource type="PackedScene" uid="uid://c03347riko5dp" path="res://scenes/Mask.tscn" id="5_we7f3"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_p0vlq"]
+radius = 67.0
+height = 200.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_v6fml"]
+radius = 48.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7pv12"]
+radius = 410.0439
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_x6c3r"]
+radius = 410.39493
+
+[node name="NPC" type="CharacterBody2D"]
+collision_layer = 16
+collision_mask = 9
+script = ExtResource("1_jnjht")
+npc_class = 3
+mask_tint = Color(1, 0.9529412, 0.09411765, 1)
+
+[node name="charSprite" type="Sprite2D" parent="."]
+position = Vector2(0, -76.000015)
+scale = Vector2(0.37, 0.37)
+texture = ExtResource("2_x6c3r")
+
+[node name="DetectionHurtbox" type="Area2D" parent="." groups=["npcs"]]
+collision_layer = 64
+collision_mask = 0
+monitoring = false
+script = ExtResource("3_slm4e")
+metadata/_custom_type_script = "uid://c824xcpn5b3s"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionHurtbox"]
+position = Vector2(0, -99)
+shape = SubResource("CapsuleShape2D_p0vlq")
+
+[node name="WalkingHitbox" type="CollisionShape2D" parent="."]
+position = Vector2(0, -46)
+shape = SubResource("CircleShape2D_v6fml")
+
+[node name="Mask" parent="." instance=ExtResource("5_we7f3")]
+position = Vector2(-15, -115)
+
+[node name="BustHitBox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("5_7pv12")
+metadata/_custom_type_script = "uid://ila8nsl7l501"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BustHitBox"]
+position = Vector2(0, -99)
+shape = SubResource("CircleShape2D_7pv12")
+debug_color = Color(1, 0.050765596, 0.2675394, 0.41960785)
+
+[node name="IsolationRange" type="Area2D" parent="."]
+
+[node name="IsolationRange" type="CollisionShape2D" parent="IsolationRange"]
+position = Vector2(0, -99)
+shape = SubResource("CircleShape2D_x6c3r")

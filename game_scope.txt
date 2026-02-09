@@ -1,0 +1,195 @@
+📌 TECHNICAL PROJECT SCOPE — GAME JAM
+1. General
+
+Engine: Godot
+
+Perspective: Top-down 2D
+
+Genre: Stealth / Puzzle
+
+Player count: Single-player
+
+Target: Playable prototype for Game Jam
+
+Priority: Fast iteration, low complexity, high clarity
+
+No systems outside this scope should be implemented.
+
+2. Core Gameplay Concept
+
+The core mechanic is identity-based access.
+
+The player progresses by stealing masks from NPCs.
+
+Mask = Access Permission.
+
+The game is not combat-focused.
+
+3. Mask System (Core System)
+Mask Classes (fixed set)
+
+Guard
+
+Employee
+
+Cook
+
+Guest
+
+VIP
+
+No additional mask classes should be added.
+
+Mask Properties
+
+Each mask has:
+
+mask_class
+
+visual_color
+
+access_level
+
+timer_duration
+
+state:
+
+ACTIVE
+
+SUSPICIOUS
+
+EXPIRED
+
+Behavior
+
+When a mask is stolen:
+
+A countdown timer starts
+
+Mask state progresses over time
+
+When timer reaches zero:
+
+Mask becomes expired
+
+Expired masks trigger detection in restricted areas
+
+4. Player
+Player Characteristics
+
+Single base character sprite
+
+Only the mask changes visually
+
+No character stats
+
+No inventory system beyond current mask
+
+Player Abilities
+
+Top-down movement
+
+Contextual interaction (single button)
+
+Steal mask from eligible NPC
+
+Enter or be blocked by access-controlled areas
+
+5. NPC System
+NPC Types
+
+NPCs are defined by:
+
+mask_class
+
+can_be_robbed (boolean)
+
+is_isolated (boolean)
+
+NPC Behavior
+
+Static or simple looping movement
+
+No advanced AI
+
+No combat logic
+
+NPCs do not chase the player
+
+Mask Theft Rules
+
+Mask theft is allowed only if:
+
+NPC is isolated
+
+NPC is flagged as robbable
+
+Upon theft:
+
+NPC is disabled or removed
+
+Player receives NPC mask
+
+6. Access Control System
+Area-Based Access
+
+Areas define a required_mask_class
+
+On entering an area:
+
+If player mask matches → allow
+
+Otherwise → trigger detection or block
+
+No dynamic access rules.
+
+7. Detection System (Simplified)
+
+Detection is rule-based, not AI-based.
+
+Detection occurs if:
+
+Player enters a restricted area with an invalid or expired mask
+
+Player encounters guards while wearing an expired or suspicious mask
+
+Global alert is active and mask is invalid
+
+No vision cones
+No raycasts
+No hearing system
+
+8. Alert State
+Global Alert
+
+Triggered after main objective is completed
+
+Alert changes detection rules:
+
+Fewer masks are accepted
+
+More areas become restricted
+
+Alert does not change NPC behavior logic
+
+9. Objective System
+
+One main objective:
+
+Steal an item OR reach a target area
+
+Objective completion triggers:
+
+Global alert
+
+Escape phase
+
+10. Game Flow
+Start
+→ Infiltration
+→ Mask Acquisition
+→ Area Progression
+→ Objective Completion
+→ Alert Phase
+→ Escape
+→ Win / Lose

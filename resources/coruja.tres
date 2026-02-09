@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="MaskData" load_steps=3 format=3 uid="uid://w16kccppn672"]
+
+[ext_resource type="Script" uid="uid://cejbmypj6g7i4" path="res://scripts/mask.gd" id="1_4ep8k"]
+[ext_resource type="Texture2D" uid="uid://b8hv1ep153ukn" path="res://assets/masks/coruja.webp" id="2_4ep8k"]
+
+[resource]
+script = ExtResource("1_4ep8k")
+id = 7
+texture = ExtResource("2_4ep8k")
+metadata/_custom_type_script = "uid://cejbmypj6g7i4"
